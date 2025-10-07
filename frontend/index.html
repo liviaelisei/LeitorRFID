@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Leituras RFID</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1 { color: #333; }
+    ul { list-style-type: none; padding: 0; }
+    li { background: #f0f0f0; margin: 5px 0; padding: 10px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Últimas Leituras RFID</h1>
+  <ul id="lista"></ul>
+
+  <script>
+    async function carregarLeituras() {
+      try {
+        const res = await fetch("http://localhost:3000/leituras");
+        const dados = await res.json();
+        const lista = document.getElementById("lista");
+        lista.innerHTML = "";
+        dados.forEach(item => {
+          const li = document.createElement("li");
+          li.textContent = `${item.card_id} - ${item.datahora}`;
+          lista.appendChild(li);
+        });
+      } catch (err) {
+        console.error("Erro ao buscar leituras:", err);
+      }
+    }
+
+    // Atualiza a lista a cada 2 segundos
+    setInterval(carregarLeituras, 2000);
+    carregarLeituras();
+  </script>
+</body>
+</html>

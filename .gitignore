@@ -1,0 +1,11 @@
+# Node
+/node_modules
+npm-debug.log*
+.env
+
+# Logs e temporários
+*.log
+
+# Arduino/Outros
+*.hex
+*.bin
